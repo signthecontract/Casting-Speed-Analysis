@@ -804,7 +804,6 @@ class CastingSpeedAutomation:
         max_date = dates.max().strftime('%d %b %Y')
         return f"{min_date} to {max_date}"
     
-    # NEW PDF EXPORT FUNCTIONALITY
     def generate_pdf_report(self) -> bytes:
         """Generate a professional PDF report with all charts arranged on A4 size paper"""
         try:
@@ -1932,7 +1931,6 @@ class CastingSpeedAutomation:
         )
         return fig
     
-    # Export methods (kept from previous implementation)
     def generate_data_export(self) -> Dict[str, bytes]:
         """Generate data exports as Excel and CSV files"""
         try:
@@ -2229,40 +2227,12 @@ class CastingSpeedAutomation:
                 self.root.destroy()
 
 
-def main():
-    """Main entry point"""
-    try:
-        # Check for required packages
-        import dash_bootstrap_components
-        import reportlab
-            
-    except ImportError as e:
-        print(f"Missing required package: {e}")
-        print("Installing required packages...")
-        import subprocess
-        import sys
-        
-        packages = [
-            'pandas', 'numpy', 'openpyxl', 'plotly', 
-            'dash', 'dash-bootstrap-components', 'reportlab'
-        ]
-        
-        for package in packages:
-            try:
-                subprocess.check_call([sys.executable, "-m", "pip", "install", package])
-                print(f"✓ Installed {package}")
-            except subprocess.CalledProcessError:
-                print(f"✗ Failed to install {package}")
-        
-        print("Installation completed! Please restart the application.")
-        return
-    
-    automation = CastingSpeedAutomation()
-    automation.run_automation()
-    app = automation.create_dashboard()
-    server = app.server
-    
+# ===== DEPLOYMENT CONFIGURATION =====
+# Create app instance for production deployment
+automation = CastingSpeedAutomation()
+app = automation.create_dashboard()
+server = app.server
 
-
-if __name__ == "__main__":
+# Development mode (only runs when executed directly)
+if __name__ == '__main__':
     automation.run_automation()
