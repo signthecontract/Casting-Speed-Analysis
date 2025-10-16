@@ -2259,7 +2259,10 @@ def main():
     
     automation = CastingSpeedAutomation()
     automation.run_automation()
+    app = automation.create_dashboard()
+    server = app.server
+    
 
 
 if __name__ == "__main__":
-    main()
+    automation.run_automation()
